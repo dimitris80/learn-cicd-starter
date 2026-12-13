@@ -9,7 +9,7 @@ jobs:
 
     steps:
       - name: checkout
-        run: git checkout https://github.com/dimitris80/learn-cicd-starter/
+        run: git clone https://github.com/dimitris80/learn-cicd-starter/
 
       - name: Set up Go
         uses: actions/setup-go@v6
