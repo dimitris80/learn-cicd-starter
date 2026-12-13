@@ -1,0 +1,20 @@
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    name: Deploy
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: checkout
+        run: git checkout https://github.com/dimitris80/learn-cicd-starter/
+
+      - name: Set up Go
+        uses: actions/setup-go@v6
+        with:
+          go-verion: "1.27.1"
+
+      - name: Build app
+        run: ./scripts/buildprod.sh
